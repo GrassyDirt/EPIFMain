@@ -4,7 +4,7 @@ Theme URI:    https://epifservices.com
 Description:  EPIF Services child theme of Twenty Twenty-Five with a conversion-focused landing page template.
 Author:       EPIF Services
 Template:     twentytwentyfive
-Version:      1.2.0
+Version:      1.3.0
 Requires at least: 6.7
 Requires PHP: 7.4
 License:      GNU General Public License v2 or later
@@ -90,14 +90,16 @@ Text Domain:  epif
 /* Buttons */
 .epif-ea-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px !important; }
 .epif-ea a.epif-ea-btn,
-.epif-ea .epif-join-form button {
+.epif-ea .epif-join-form button,
+.epif-ea .epif-lead-form button {
 	display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
 	border: 1px solid var(--ea-green); border-radius: 6px;
 	background: var(--ea-green); color: var(--ea-ink);
 	font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .epif-ea a.epif-ea-btn:hover,
-.epif-ea .epif-join-form button:hover { background: var(--ea-ink); border-color: var(--ea-ink); color: #fff; }
+.epif-ea .epif-join-form button:hover,
+.epif-ea .epif-lead-form button:hover { background: var(--ea-ink); border-color: var(--ea-ink); color: #fff; }
 .epif-ea a.epif-ea-btn--line { background: transparent; border-color: var(--ea-ink); }
 
 /* Hero */
@@ -160,3 +162,51 @@ Text Domain:  epif
 .epif-ea-faq details:last-child { border-bottom: 1px solid var(--ea-line); }
 .epif-ea-faq summary { font-weight: 600; cursor: pointer; }
 .epif-ea-faq details p { margin-top: 12px; color: var(--ea-muted); }
+
+/* ---------------------------------------------------------------
+ * Property-manager page (patterns/property-managers.php).
+ * Builds on the .epif-ea styles above.
+ * ------------------------------------------------------------- */
+.epif-pm-eyebrow { margin-bottom: 20px !important; color: var(--ea-link); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.epif-ea-hero .epif-ea-small { margin-top: 20px !important; }
+.epif-pm-cards { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px; }
+.epif-pm-card { box-sizing: border-box; flex: 1 1 280px; min-width: 0; padding: 28px; border: 1px solid var(--ea-line); border-top: 4px solid var(--ea-green); border-radius: 6px; background: #fff; }
+.epif-pm-why dt { flex-basis: 200px; }
+.epif-pm-steps { padding-left: 24px; }
+.epif-pm-steps li { padding-left: 6px; color: var(--ea-muted); }
+.epif-pm-steps li + li { margin-top: 18px; }
+.epif-pm-steps strong { color: var(--ea-ink); }
+.epif-pm-towns { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0 !important; padding: 0 !important; list-style: none; }
+.epif-pm-towns li { margin: 0 !important; padding: 6px 14px; border: 1px solid var(--ea-line-2); border-radius: 999px; background: #fff; font-size: 15.5px; }
+.epif-pm-quote { max-width: 720px; }
+.epif-ea .epif-lead-form { margin-top: 32px; }
+.epif-ea .epif-lead-form .epif-field label { font-size: inherit; }
+.epif-ea .epif-lead-form :is(input[type="text"], input[type="email"], input[type="tel"], select, textarea) {
+	box-sizing: border-box; width: 100%; padding: 12px 14px;
+	border: 1px solid var(--ea-field); border-radius: 6px; background: #fff; color: var(--ea-ink); font: inherit;
+}
+.epif-ea .epif-lead-form :is(input, select) { min-height: 48px; }
+.epif-ea .epif-lead-form .epif-status:not(:empty) { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--ea-field); background: #fff; color: var(--ea-muted); }
+.epif-pm-promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px 24px; margin: 28px 0 0 !important; padding: 0 !important; list-style: none; max-width: 560px; }
+.epif-pm-promises li { position: relative; margin: 0 !important; padding-left: 30px; font-weight: 600; }
+.epif-pm-promises li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 18px; height: 18px; border-radius: 50%; background: var(--ea-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230b2038' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.epif-pm-headline-prices { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px; }
+.epif-pm-headline-prices > div { box-sizing: border-box; flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: 6px; background: var(--ea-tint); }
+.epif-pm-headline-prices .epif-ea-muted { margin-top: 8px; }
+.epif-pm-price { font-family: var(--ea-serif); font-size: 44px; line-height: 1.1; }
+.epif-pm-price span { font-family: "Public Sans", system-ui, sans-serif; font-size: 18px; color: var(--ea-muted); }
+.epif-pm-pricing { margin-top: 56px; }
+.epif-pm-pricing h3 + .epif-ea-prices { margin-bottom: 32px; }
+.epif-pm-pricing .epif-ea-prices > div { flex-wrap: nowrap; align-items: baseline; }
+.epif-pm-pricing .epif-ea-prices dt { flex: 1 1 50%; min-width: 0; }
+.epif-pm-pricing .epif-ea-prices dd { flex: 1 1 50%; min-width: 0; text-align: right; }
+.epif-pm-resale { box-sizing: border-box; padding: 28px; border-left: 4px solid var(--ea-green); background: var(--ea-tint); }
+.epif-pm-resale h3 { font-family: var(--ea-serif); font-size: 26px; font-weight: 400; line-height: 1.2; }
+.epif-pm-resale p + p { margin-top: 16px; }
+.epif-pm-area-label { margin-top: 28px !important; font-size: 15.5px !important; }
+.epif-pm-area-label + .epif-pm-towns { margin-top: 0 !important; }
+.epif-pm-proof { padding: 48px 0; }
+.epif-pm-stats { display: flex; flex-wrap: wrap; gap: 24px 48px; margin: 0 auto; }
+.epif-pm-stats > div { display: flex; flex-direction: column-reverse; flex: 1 1 220px; min-width: 0; }
+.epif-pm-stats dt { color: var(--ea-muted); }
+.epif-pm-stats dd { margin: 0; font-family: var(--ea-serif); font-size: 40px; line-height: 1.1; }

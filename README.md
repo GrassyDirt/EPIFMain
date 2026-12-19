@@ -20,9 +20,19 @@ epifservices.com — WordPress site.
 5. **Pages**: review the legal drafts (a dashboard notice links to them), have them checked by a lawyer, then publish. Links appear in the footer once each page is published. Publish the Privacy Policy before promoting the signup form.
 6. LiteSpeed Cache → **Purge All** after deploying.
 
+## Property-manager landing page
+
+`themes/epif/patterns/property-managers.php` is the landing page for property managers in Carroll County, MD and Hanover / McSherrystown, PA. It covers junk removal, cleanouts and showing prep. Sections: hero with the four promises (flat-rate pricing up front, before-and-after photos and documentation, insured against accidents, turnaround on your schedule), services, pricing, why property managers, how a job works, service area, a "free walkthrough" form, and FAQ. Visitors see it on the homepage while coming-soon mode is on, and any page can use it via the **Property Managers (junk removal and cleanouts)** template.
+
+- **Prices** are the customer-facing ones and live in the `$epif_prices` array and the pricing section: $1,200 minimum (truck, crew, up to a full day), from $1.45/sq ft for broom-clean cleanouts over 2,000 sq ft, $2.00–$2.50 standard, custom quotes for packed properties, barns and business closings, a +$0.25–$0.45/sq ft sweep-and-mop add-on, and disposal included in every price. Keep internal costs and margins off the page. Don't advertise $1.45 for cleaning-only work.
+- **Resale credit** is described as set at the walkthrough, in writing, never over the phone.
+- **Proof points** (jobs since February 2026, amount kept out of the landfill, items resold) are in the `$epif_proof` array, empty for now. The stats band appears only once a value is filled in. Use real figures from your records, not estimates.
+- The quote form is `[epif_lead_form]` and saves to **Leads**. "Company" is the management company and "Service needed" is the job type.
+- Phone and email come from EPIF Business Info, and `[PHONE]` shows until a phone number is set there. The two dashed boxes are photo placeholders.
+
 ## Early-access page (digital mall)
 
-`themes/epif/patterns/early-access.php` is the early-access page from the "EPIF Early Access" design: hero, how the mall works, rollout, founding spots and prices, a join form, and FAQ. Visitors see it while coming-soon mode is on, and any page can use it via the **Early Access (digital mall)** template.
+`themes/epif/patterns/early-access.php` is the early-access page from the "EPIF Early Access" design: hero, how the mall works, rollout, founding spots and prices, a join form, and FAQ. Any page can use it via the **Early Access (digital mall)** template. (Until the property-manager page replaced it, visitors saw this page while coming-soon mode was on.)
 
 - The join form (`[epif_join_form]`) saves to **Leads**: role → Service, "what you sell / shop for" → Company, ticked features → message.
 - Highlighted `[TERM]`, `[YOUR PRICE]`, `[YOUR START TERMS]` and `[OWNER NAMES]` are placeholders to fill in by editing the pattern before launch. Phone and email come from EPIF Business Info. Founding spots default to 25 (`epif_founding_spots` filter).
