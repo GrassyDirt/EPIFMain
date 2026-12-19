@@ -100,8 +100,8 @@ $epif_form_services = implode(
 <main>
 <section class="epif-ea-wrap epif-ea-hero">
 	<div class="epif-ea-hero-text">
-		<p class="epif-pm-eyebrow"><?php esc_html_e( 'For property managers in Carroll County, MD and Hanover, PA', 'epif' ); ?></p>
-		<h1><?php esc_html_e( 'Turn units faster. We clear them out and get them ready to show.', 'epif' ); ?></h1>
+		<p class="epif-pm-eyebrow"><?php esc_html_e( 'For Carroll County, MD and Hanover, PA', 'epif' ); ?></p>
+		<h1><?php esc_html_e( 'From move-out to move-in ready.', 'epif' ); ?></h1>
 		<p class="epif-ea-lede"><?php esc_html_e( 'Junk removal, cleanouts and showing prep for rentals, estates and commercial properties. Broom-clean cleanouts from $1.45 per square foot, with a free walkthrough and a flat price before we start.', 'epif' ); ?></p>
 		<ul class="epif-pm-promises">
 			<?php foreach ( $epif_promises as $epif_promise ) : ?>
