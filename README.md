@@ -20,9 +20,17 @@ epifservices.com — WordPress site.
 5. **Pages**: review the legal drafts (a dashboard notice links to them), have them checked by a lawyer, then publish. Links appear in the footer once each page is published. Publish the Privacy Policy before promoting the signup form.
 6. LiteSpeed Cache → **Purge All** after deploying.
 
+## Property-manager landing page
+
+`themes/epif/patterns/property-managers.php` is the landing page for Carroll County property managers: junk removal, unit cleanouts and showing prep. It has a hero, the three services, reasons it suits property managers, how a job works, the service area by town, a quote form, and FAQ. Visitors see it on the homepage while coming-soon mode is on, and any page can use it via the **Property Managers (junk removal and cleanouts)** template.
+
+- The quote form is `[epif_lead_form]` and saves to **Leads**. "Company" is the management company and "Service needed" is the job type.
+- Highlighted `[TURNAROUND]`, `[PRICING DETAILS]` and `[INSURANCE DETAILS]` are placeholders. Fill them in by editing the pattern before you promote the page. Phone and email come from EPIF Business Info, and `[PHONE]` shows until a phone number is set there.
+- The two dashed boxes are photo placeholders.
+
 ## Early-access page (digital mall)
 
-`themes/epif/patterns/early-access.php` is the early-access page from the "EPIF Early Access" design: hero, how the mall works, rollout, founding spots and prices, a join form, and FAQ. Visitors see it while coming-soon mode is on, and any page can use it via the **Early Access (digital mall)** template.
+`themes/epif/patterns/early-access.php` is the early-access page from the "EPIF Early Access" design: hero, how the mall works, rollout, founding spots and prices, a join form, and FAQ. Any page can use it via the **Early Access (digital mall)** template. (Until the property-manager page replaced it, visitors saw this page while coming-soon mode was on.)
 
 - The join form (`[epif_join_form]`) saves to **Leads**: role → Service, "what you sell / shop for" → Company, ticked features → message.
 - Highlighted `[TERM]`, `[YOUR PRICE]`, `[YOUR START TERMS]` and `[OWNER NAMES]` are placeholders to fill in by editing the pattern before launch. Phone and email come from EPIF Business Info. Founding spots default to 25 (`epif_founding_spots` filter).

@@ -37,6 +37,11 @@
 			"postTypes": [ "page" ]
 		},
 		{
+			"name": "page-property-managers",
+			"title": "Property Managers (junk removal and cleanouts)",
+			"postTypes": [ "page" ]
+		},
+		{
 			"name": "page-early-access",
 			"title": "Early Access (digital mall)",
 			"postTypes": [ "page" ]
