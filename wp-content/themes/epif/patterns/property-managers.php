@@ -145,12 +145,12 @@ $epif_form_services = implode(
 <section id="pricing" class="epif-ea-plain">
 	<div class="epif-ea-wrap">
 		<h2><?php esc_html_e( 'Flat-rate pricing, agreed before we start', 'epif' ); ?></h2>
-		<p class="epif-ea-muted epif-ea-intro"><?php esc_html_e( 'We walk the property for free, then give you one flat price in writing. No surprises on the invoice.', 'epif' ); ?></p>
+		<p class="epif-ea-muted epif-ea-intro"><?php esc_html_e( 'We walk the property for free, then give you one flat price in writing. Disposal is included in every price, so there are no surprises on the invoice.', 'epif' ); ?></p>
 
 		<div class="epif-pm-headline-prices">
 			<div>
 				<p class="epif-pm-price"><?php esc_html_e( '$1,200', 'epif' ); ?></p>
-				<p class="epif-ea-muted"><?php esc_html_e( 'Cleanouts start here. Covers the truck, the crew and up to a full day on site.', 'epif' ); ?></p>
+				<p class="epif-ea-muted"><?php esc_html_e( 'Cleanouts start here. Covers the truck, the crew, disposal and up to a full day on site.', 'epif' ); ?></p>
 			</div>
 			<div>
 				<p class="epif-pm-price"><?php esc_html_e( '$1.45', 'epif' ); ?><span><?php esc_html_e( '/sq ft', 'epif' ); ?></span></p>
@@ -170,8 +170,9 @@ $epif_form_services = implode(
 						<div><dt><?php echo esc_html( $epif_price[0] ); ?></dt><dd><?php echo esc_html( $epif_price[1] ); ?></dd></div>
 					<?php endforeach; ?>
 				</dl>
-				<h3><?php esc_html_e( 'Add-on', 'epif' ); ?></h3>
+				<h3><?php esc_html_e( 'Included and add-ons', 'epif' ); ?></h3>
 				<dl class="epif-ea-prices">
+					<div><dt><?php esc_html_e( 'Disposal and dump fees', 'epif' ); ?></dt><dd><?php esc_html_e( 'Included', 'epif' ); ?></dd></div>
 					<div><dt><?php esc_html_e( 'Sweep and mop / move-out clean', 'epif' ); ?></dt><dd><?php esc_html_e( '+$0.25–$0.45/sq ft', 'epif' ); ?></dd></div>
 				</dl>
 			</div>
@@ -249,14 +250,14 @@ $epif_form_services = implode(
 	<div class="epif-ea-wrap epif-ea-split">
 		<h2><?php esc_html_e( 'Questions', 'epif' ); ?></h2>
 		<div class="epif-ea-body epif-ea-faq">
-			<details><summary><?php esc_html_e( 'How is a job priced?', 'epif' ); ?></summary><p><?php esc_html_e( 'By square footage and how full the property is. Light cleanouts start at $1.45/sq ft for properties over 2,000 sq ft, standard cleanouts run $2.00–$2.50/sq ft, and heavily packed properties get a custom quote. Every cleanout has a $1,200 minimum, which covers the truck, the crew and up to a full day. After a free walkthrough you get one flat price in writing.', 'epif' ); ?></p></details>
+			<details><summary><?php esc_html_e( 'How is a job priced?', 'epif' ); ?></summary><p><?php esc_html_e( 'By square footage and how full the property is. Light cleanouts start at $1.45/sq ft for properties over 2,000 sq ft, standard cleanouts run $2.00–$2.50/sq ft, and heavily packed properties get a custom quote. Every cleanout has a $1,200 minimum, which covers the truck, the crew, disposal and up to a full day. Disposal is included in every price. After a free walkthrough you get one flat price in writing.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'Can items you resell lower my price?', 'epif' ); ?></summary><p><?php esc_html_e( 'Often, yes, especially for estates, barns and business inventory. We set any resale credit at the walkthrough and put it in writing on your quote. We do not promise credits over the phone.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'Do I need to be there?', 'epif' ); ?></summary><p><?php esc_html_e( 'No. Most property managers give us a lockbox code or leave a key. We send photos before we start and when we finish.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'How soon can you come?', 'epif' ); ?></summary><p><?php esc_html_e( 'We schedule around your dates. Tell us when the unit has to be ready for a showing or move-in when you book the walkthrough.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'What if the job runs longer than a day?', 'epif' ); ?></summary><p><?php esc_html_e( 'Extra days are priced per day or per truckload, and they are included in your flat quote when we can see at the walkthrough that the job needs them.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'Can you clear out belongings a tenant left behind?', 'epif' ); ?></summary><p><?php esc_html_e( 'Yes. Before we remove anything, the property manager or owner confirms in writing that the unit has been legally turned over and the items can go. That step is yours to complete under state law; we handle the hauling.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'Are you insured?', 'epif' ); ?></summary><p><?php esc_html_e( 'Yes. We are insured against accidents on the job.', 'epif' ); ?></p></details>
-			<details><summary><?php esc_html_e( 'What happens to what you haul away?', 'epif' ); ?></summary><p><?php esc_html_e( 'Usable items are resold through our thrift store or donated. The rest is recycled where possible or taken to a licensed disposal site.', 'epif' ); ?></p></details>
+			<details><summary><?php esc_html_e( 'What happens to what you haul away?', 'epif' ); ?></summary><p><?php esc_html_e( 'Usable items are resold through our thrift store or donated. The rest is recycled where possible or taken to a licensed disposal site. Disposal is included in your price, never added on afterward.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'Is there anything you will not take?', 'epif' ); ?></summary><p><?php esc_html_e( 'Hazardous materials such as paint thinners, chemicals, fuel and asbestos need special handling. Tell us what is there and we will say what we can take.', 'epif' ); ?></p></details>
 			<details><summary><?php esc_html_e( 'Do you work with HOAs and commercial properties?', 'epif' ); ?></summary><p><?php esc_html_e( 'Yes: common areas, storage rooms, offices, retail spaces and business closings, as well as apartments and houses.', 'epif' ); ?></p></details>
 		</div>
