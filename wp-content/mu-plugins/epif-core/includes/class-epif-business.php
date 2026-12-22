@@ -32,7 +32,7 @@ class EPIF_Business {
 			'tagline'        => array( __( 'Tagline', 'epif' ), '', 'text' ),
 			'email'          => array( __( 'Contact email', 'epif' ), '[contact email]', 'email' ),
 			'privacy_email'  => array( __( 'Privacy requests email', 'epif' ), '', 'email' ),
-			'phone'          => array( __( 'Phone', 'epif' ), '', 'text' ),
+			'phone'          => array( __( 'Phone', 'epif' ), '(240) 565-8622', 'text' ),
 			'address'        => array( __( 'Mailing address', 'epif' ), '[Business mailing address]', 'textarea' ),
 			'governing_law'  => array( __( 'Governing law (state/country)', 'epif' ), '[State], United States', 'text' ),
 			'effective_date' => array( __( 'Legal pages effective date', 'epif' ), '[Effective date]', 'text' ),
