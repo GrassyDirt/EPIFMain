@@ -28,7 +28,8 @@ epifservices.com — WordPress site.
 - **Resale credit** is described as set at the walkthrough, in writing, never over the phone.
 - **Proof points** (jobs since February 2026, amount kept out of the landfill, items resold) are in the `$epif_proof` array, empty for now. The stats band appears only once a value is filled in. Use real figures from your records, not estimates.
 - The quote form is `[epif_lead_form]` and saves to **Leads**. "Company" is the management company and "Service needed" is the job type.
-- Phone and email come from EPIF Business Info, and `[PHONE]` shows until a phone number is set there. The hero photo (the loaded EPIF van) is in `themes/epif/assets/images/` as 1200px and 720px JPEG + WebP with location data stripped. The dashed box in the service-area section is still a photo placeholder.
+- Phone and email come from EPIF Business Info, and `[PHONE]` shows until a phone number is set there. Colors follow the logo, scoped to `.epif-pm` in `style.css`: blue leads (`#3b91e6` logo blue, `#1c6dc4` for buttons and text on white, `#0d3a66` for the dark band) and green `#9dcc58` is the accent. The header shows the logo from `assets/images/epif-logo.png`.
+- Photos are real EPIF jobs from the "Advertisement worthy content" Drive folder, with location data stripped. The hero uses the loaded van (`assets/images/epif-van-load*`). The **Our work** gallery shows all 16 job photos from `assets/images/work/` (640×480 WebP + JPEG thumbnails, and a 1400px `-full.jpg` that opens on tap). To add or reorder photos, edit the `$epif_work` array in the pattern and add the three files for each one.
 
 ## Early-access page (digital mall)
 

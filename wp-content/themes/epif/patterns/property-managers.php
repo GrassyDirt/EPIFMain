@@ -65,6 +65,30 @@ $epif_prices = array(
 	array( __( 'Extra days', 'epif' ), __( 'Priced per day or per truckload', 'epif' ) ),
 );
 
+$epif_img = get_theme_file_uri( 'assets/images/' );
+
+/*
+ * Job photos in assets/images/work/: {slug}.webp + {slug}.jpg (640x480) and {slug}-full.jpg (1400px).
+ */
+$epif_work = array(
+	'basement-before'  => __( 'Basement packed wall to wall before a cleanout', 'epif' ),
+	'basement-cleared' => __( 'The same basement with the floor cleared', 'epif' ),
+	'crew-backyard'    => __( 'The EPIF crew hauling items out of a backyard', 'epif' ),
+	'van-loaded'       => __( 'The EPIF van loaded at the end of a job', 'epif' ),
+	'shed-debris'      => __( 'Shed and yard debris sorted onto tarps for hauling', 'epif' ),
+	'yard-shed'        => __( 'Backyard cleared down to the grass beside the shed', 'epif' ),
+	'fence-brush'      => __( 'Brush and scrap piled along a fence line for pickup', 'epif' ),
+	'brush-pile'       => __( 'Tree limbs and lumber ready to haul', 'epif' ),
+	'overgrown-yard'   => __( 'Overgrown yard with a broken fence before cleanup', 'epif' ),
+	'lot-path'         => __( 'Overgrown lot with dumped debris', 'epif' ),
+	'alley-debris'     => __( 'Debris along an overgrown alley', 'epif' ),
+	'open-lot'         => __( 'Bags and debris on an open lot before removal', 'epif' ),
+	'pool-liner'       => __( 'Above-ground pool liner coming out', 'epif' ),
+	'pool-frame'       => __( 'Pool frame broken down and stacked', 'epif' ),
+	'pool-tarp'        => __( 'Pool liner rolled out on tarps for removal', 'epif' ),
+	'woods-debris'     => __( 'Dumped debris in a wooded area before cleanup', 'epif' ),
+);
+
 $epif_towns_md = array( 'Westminster', 'Eldersburg', 'Sykesville', 'Hampstead', 'Manchester', 'Taneytown', 'Mount Airy', 'New Windsor', 'Union Bridge', 'Finksburg' );
 $epif_towns_pa = array( 'Hanover', 'McSherrystown' );
 
@@ -84,13 +108,14 @@ $epif_form_services = implode(
 );
 ?>
 <!-- wp:html -->
-<div class="epif-ea epif-pm">
+<div class="epif-ea epif-pm" id="top">
 
 <header class="epif-ea-wrap epif-ea-header">
-	<div class="epif-ea-logo">EPIF</div>
+	<a class="epif-pm-logo" href="#top"><picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-logo.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'epif-logo.png' ); ?>" width="167" height="112" alt="EPIF"></picture></a>
 	<nav aria-label="<?php esc_attr_e( 'Page sections', 'epif' ); ?>" class="epif-ea-nav">
 		<a href="#services"><?php esc_html_e( 'Services', 'epif' ); ?></a>
 		<a href="#pricing"><?php esc_html_e( 'Pricing', 'epif' ); ?></a>
+		<a href="#work"><?php esc_html_e( 'Our work', 'epif' ); ?></a>
 		<a href="#how"><?php esc_html_e( 'How it works', 'epif' ); ?></a>
 		<a href="#area"><?php esc_html_e( 'Service area', 'epif' ); ?></a>
 		<a href="#quote"><?php esc_html_e( 'Free walkthrough', 'epif' ); ?></a>
@@ -114,7 +139,6 @@ $epif_form_services = implode(
 		</div>
 		<p class="epif-ea-muted epif-ea-small"><?php esc_html_e( 'Prefer the phone? Call or text', 'epif' ); ?> <?php echo $epif_tel; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>.</p>
 	</div>
-	<?php $epif_img = get_theme_file_uri( 'assets/images/' ); ?>
 	<picture class="epif-pm-hero-photo">
 		<source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.webp' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.webp' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw">
 		<img src="<?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?>" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.jpg' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="<?php esc_attr_e( 'The EPIF van loaded with junk hauled from a local cleanout', 'epif' ); ?>">
@@ -190,7 +214,7 @@ $epif_form_services = implode(
 	</div>
 </section>
 
-<section class="epif-ea-band">
+<section class="epif-pm-dark">
 	<div class="epif-ea-wrap epif-ea-split">
 		<h2><?php esc_html_e( 'Built around how property managers work', 'epif' ); ?></h2>
 		<dl class="epif-ea-body epif-ea-steps epif-pm-why">
@@ -201,6 +225,26 @@ $epif_form_services = implode(
 			<div><dt><?php esc_html_e( 'Billing that fits', 'epif' ); ?></dt><dd><?php esc_html_e( 'Invoices go to the management company with the property address on each one, so they are easy to pass to the owner.', 'epif' ); ?></dd></div>
 			<div><dt><?php esc_html_e( 'One crew for the portfolio', 'epif' ); ?></dt><dd><?php esc_html_e( 'Managing several properties? Set up ongoing service and send jobs by text or email as units come open.', 'epif' ); ?></dd></div>
 		</dl>
+	</div>
+</section>
+
+<section id="work" class="epif-ea-plain epif-pm-work">
+	<div class="epif-ea-wrap">
+		<h2><?php esc_html_e( 'Our work', 'epif' ); ?></h2>
+		<p class="epif-ea-muted epif-ea-intro"><?php esc_html_e( 'Real jobs from our crew: basements, backyards, sheds, pools and overgrown lots. Tap a photo to see it full size.', 'epif' ); ?></p>
+		<ul class="epif-pm-gallery">
+			<?php foreach ( $epif_work as $epif_slug => $epif_alt ) : ?>
+				<li>
+					<a href="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '-full.jpg' ); ?>" target="_blank" rel="noopener">
+						<picture>
+							<source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '.webp' ); ?>">
+							<img src="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '.jpg' ); ?>" width="640" height="480" loading="lazy" decoding="async" alt="<?php echo esc_attr( $epif_alt ); ?>">
+						</picture>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<p class="epif-ea-ctas"><a class="epif-ea-btn" href="#quote"><?php esc_html_e( 'Book a free walkthrough', 'epif' ); ?></a></p>
 	</div>
 </section>
 
@@ -234,7 +278,10 @@ $epif_form_services = implode(
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="epif-ea-photo"><?php esc_html_e( 'Photo goes here: the EPIF truck or crew at a local property.', 'epif' ); ?></div>
+		<picture class="epif-pm-area-photo">
+			<source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'work/crew-backyard.webp' ); ?>">
+			<img src="<?php echo esc_url( $epif_img . 'work/crew-backyard.jpg' ); ?>" width="640" height="480" loading="lazy" decoding="async" alt="<?php esc_attr_e( 'The EPIF crew at work on a local job', 'epif' ); ?>">
+		</picture>
 	</div>
 </section>
 
