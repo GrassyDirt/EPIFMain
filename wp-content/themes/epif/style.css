@@ -210,3 +210,5 @@ Text Domain:  epif
 .epif-pm-stats > div { display: flex; flex-direction: column-reverse; flex: 1 1 220px; min-width: 0; }
 .epif-pm-stats dt { color: var(--ea-muted); }
 .epif-pm-stats dd { margin: 0; font-family: var(--ea-serif); font-size: 40px; line-height: 1.1; }
+.epif-pm-hero-photo { display: block; flex: 1 1 380px; min-width: 0; max-width: 520px; }
+.epif-pm-hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }

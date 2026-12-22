@@ -114,7 +114,11 @@ $epif_form_services = implode(
 		</div>
 		<p class="epif-ea-muted epif-ea-small"><?php esc_html_e( 'Prefer the phone? Call or text', 'epif' ); ?> <?php echo $epif_tel; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>.</p>
 	</div>
-	<div class="epif-ea-photo epif-ea-photo--hero"><?php esc_html_e( 'Photo goes here: an emptied rental unit, or a before-and-after from a real EPIF job.', 'epif' ); ?></div>
+	<?php $epif_img = get_theme_file_uri( 'assets/images/' ); ?>
+	<picture class="epif-pm-hero-photo">
+		<source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.webp' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.webp' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw">
+		<img src="<?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?>" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.jpg' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="<?php esc_attr_e( 'The EPIF van loaded with junk hauled from a local cleanout', 'epif' ); ?>">
+	</picture>
 </section>
 
 <?php if ( $epif_proof ) : ?>

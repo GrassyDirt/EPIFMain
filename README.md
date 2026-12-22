@@ -28,7 +28,7 @@ epifservices.com — WordPress site.
 - **Resale credit** is described as set at the walkthrough, in writing, never over the phone.
 - **Proof points** (jobs since February 2026, amount kept out of the landfill, items resold) are in the `$epif_proof` array, empty for now. The stats band appears only once a value is filled in. Use real figures from your records, not estimates.
 - The quote form is `[epif_lead_form]` and saves to **Leads**. "Company" is the management company and "Service needed" is the job type.
-- Phone and email come from EPIF Business Info, and `[PHONE]` shows until a phone number is set there. The two dashed boxes are photo placeholders.
+- Phone and email come from EPIF Business Info, and `[PHONE]` shows until a phone number is set there. The hero photo (the loaded EPIF van) is in `themes/epif/assets/images/` as 1200px and 720px JPEG + WebP with location data stripped. The dashed box in the service-area section is still a photo placeholder.
 
 ## Early-access page (digital mall)
 
