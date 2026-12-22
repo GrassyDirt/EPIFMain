@@ -89,6 +89,25 @@ $epif_work = array(
 	'woods-debris'     => __( 'Dumped debris in a wooded area before cleanup', 'epif' ),
 );
 
+/*
+ * Shop photos for the "Enjoy the Past" side of the hero pill: assets/images/shop/{slug}.webp + .jpg (480x480).
+ */
+$epif_shop_photos   = array( 'tail-light', 'grille', 'fuel-pump', 'fog-bezel' );
+$epif_future_photos = array( 'van-loaded', 'crew-backyard', 'basement-before', 'yard-shed' );
+
+/** Where "Enter the shop" goes. Change it here, or with the epif_shop_url filter. */
+$epif_shop_url = apply_filters( 'epif_shop_url', home_url( '/shop/' ) );
+
+$epif_nav = array(
+	'#services' => __( 'Services', 'epif' ),
+	'#pricing'  => __( 'Pricing', 'epif' ),
+	'#work'     => __( 'Our work', 'epif' ),
+	'#how'      => __( 'How it works', 'epif' ),
+	'#area'     => __( 'Service area', 'epif' ),
+);
+
+wp_enqueue_script( 'epif-property-managers' );
+
 $epif_towns_md = array( 'Westminster', 'Eldersburg', 'Sykesville', 'Hampstead', 'Manchester', 'Taneytown', 'Mount Airy', 'New Windsor', 'Union Bridge', 'Finksburg' );
 $epif_towns_pa = array( 'Hanover', 'McSherrystown' );
 
@@ -110,23 +129,85 @@ $epif_form_services = implode(
 <!-- wp:html -->
 <div class="epif-ea epif-pm" id="top">
 
-<header class="epif-ea-wrap epif-ea-header">
+<header class="epif-ea-wrap epif-pm-top">
 	<a class="epif-pm-logo" href="#top"><picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-logo.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'epif-logo.png' ); ?>" width="167" height="112" alt="EPIF"></picture></a>
-	<nav aria-label="<?php esc_attr_e( 'Page sections', 'epif' ); ?>" class="epif-ea-nav">
-		<a href="#services"><?php esc_html_e( 'Services', 'epif' ); ?></a>
-		<a href="#pricing"><?php esc_html_e( 'Pricing', 'epif' ); ?></a>
-		<a href="#work"><?php esc_html_e( 'Our work', 'epif' ); ?></a>
-		<a href="#how"><?php esc_html_e( 'How it works', 'epif' ); ?></a>
-		<a href="#area"><?php esc_html_e( 'Service area', 'epif' ); ?></a>
-		<a href="#quote"><?php esc_html_e( 'Free walkthrough', 'epif' ); ?></a>
-	</nav>
+	<details class="epif-pm-quick">
+		<summary><?php esc_html_e( 'Quick nav', 'epif' ); ?></summary>
+		<nav aria-label="<?php esc_attr_e( 'Quick nav', 'epif' ); ?>">
+			<a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
+			<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
+				<a href="<?php echo esc_attr( $epif_href ); ?>"><?php echo esc_html( $epif_label ); ?></a>
+			<?php endforeach; ?>
+			<a class="epif-pm-quick-cta" href="#quote"><?php esc_html_e( 'Book a free walkthrough', 'epif' ); ?></a>
+		</nav>
+	</details>
 </header>
 
+<div class="epif-pm-sticky" aria-hidden="true">
+	<div class="epif-ea-wrap epif-pm-sticky-in">
+		<a class="epif-pm-logo epif-pm-logo--sm" href="#top"><picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-logo.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'epif-logo.png' ); ?>" width="167" height="112" alt="EPIF"></picture></a>
+		<nav aria-label="<?php esc_attr_e( 'Page sections', 'epif' ); ?>" class="epif-pm-sticky-nav">
+			<a class="epif-pm-sticky-shop" href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
+			<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
+				<a href="<?php echo esc_attr( $epif_href ); ?>"><?php echo esc_html( $epif_label ); ?></a>
+			<?php endforeach; ?>
+		</nav>
+		<a class="epif-ea-btn epif-pm-sticky-cta" href="#quote"><?php esc_html_e( 'Free walkthrough', 'epif' ); ?></a>
+		<details class="epif-pm-quick epif-pm-quick--bar">
+			<summary><?php esc_html_e( 'Menu', 'epif' ); ?></summary>
+			<nav aria-label="<?php esc_attr_e( 'Quick nav', 'epif' ); ?>">
+				<a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
+				<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
+					<a href="<?php echo esc_attr( $epif_href ); ?>"><?php echo esc_html( $epif_label ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+		</details>
+	</div>
+</div>
+
 <main>
-<section class="epif-ea-wrap epif-ea-hero">
+<section class="epif-pm-intro" aria-labelledby="epif-pm-intro-h">
+	<div class="epif-ea-wrap epif-pm-intro-in">
+		<p class="epif-pm-type-label"><?php esc_html_e( 'Carroll County, MD · Hanover, PA', 'epif' ); ?></p>
+		<h1 id="epif-pm-intro-h"><?php esc_html_e( 'Two sides. One idea.', 'epif' ); ?></h1>
+		<nav class="epif-pill" aria-label="<?php esc_attr_e( 'Choose a side', 'epif' ); ?>">
+			<a class="epif-pill-side epif-pill-past" href="<?php echo esc_url( $epif_shop_url ); ?>" data-side="past" aria-expanded="false">
+				<span class="epif-pill-label"><i class="epif-pill-dot" aria-hidden="true"></i><span><?php esc_html_e( 'Enjoy the Past', 'epif' ); ?></span></span>
+				<span class="epif-pill-reveal">
+					<span class="epif-pill-strip" aria-hidden="true">
+						<?php foreach ( $epif_shop_photos as $epif_slug ) : ?>
+							<picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'shop/' . $epif_slug . '.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'shop/' . $epif_slug . '.jpg' ); ?>" width="480" height="480" loading="lazy" decoding="async" alt=""></picture>
+						<?php endforeach; ?>
+					</span>
+					<span class="epif-pill-foot">
+						<span class="epif-pill-tease"><?php esc_html_e( 'Rescued · Restored · Recirculated', 'epif' ); ?></span>
+						<span class="epif-pill-go"><?php esc_html_e( 'Enter the shop', 'epif' ); ?> <span aria-hidden="true">→</span></span>
+					</span>
+				</span>
+			</a>
+			<a class="epif-pill-side epif-pill-future" href="#future" data-side="future" aria-expanded="false">
+				<span class="epif-pill-label"><span><?php echo wp_kses( __( 'Improve the <b>Future</b>', 'epif' ), array( 'b' => array() ) ); ?></span><i class="epif-pill-dot" aria-hidden="true"></i></span>
+				<span class="epif-pill-reveal">
+					<span class="epif-pill-strip" aria-hidden="true">
+						<?php foreach ( $epif_future_photos as $epif_slug ) : ?>
+							<picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '.jpg' ); ?>" width="640" height="480" loading="lazy" decoding="async" alt=""></picture>
+						<?php endforeach; ?>
+					</span>
+					<span class="epif-pill-foot">
+						<span class="epif-pill-tease"><?php esc_html_e( 'Cleared · Cleaned · Move-in ready', 'epif' ); ?></span>
+						<span class="epif-pill-go"><?php esc_html_e( 'Book a service', 'epif' ); ?> <span aria-hidden="true">→</span></span>
+					</span>
+				</span>
+			</a>
+		</nav>
+		<p class="epif-pill-hint" data-hover="<?php esc_attr_e( 'Hover a side', 'epif' ); ?>" data-tap="<?php esc_attr_e( 'Tap a side', 'epif' ); ?>"></p>
+	</div>
+</section>
+
+<section id="future" class="epif-ea-wrap epif-ea-hero epif-pm-future">
 	<div class="epif-ea-hero-text">
-		<p class="epif-pm-eyebrow"><?php esc_html_e( 'For Carroll County, MD and Hanover, PA', 'epif' ); ?></p>
-		<h1><?php esc_html_e( 'From move-out to move-in ready.', 'epif' ); ?></h1>
+		<p class="epif-pm-eyebrow"><?php esc_html_e( 'Improve the Future · For property managers', 'epif' ); ?></p>
+		<h2 class="epif-pm-display"><?php esc_html_e( 'From move-out to move-in ready.', 'epif' ); ?></h2>
 		<p class="epif-ea-lede"><?php esc_html_e( 'Junk removal, cleanouts and showing prep for rentals, estates and commercial properties. Broom-clean cleanouts from $1.45 per square foot, with a free walkthrough and a flat price before we start.', 'epif' ); ?></p>
 		<ul class="epif-pm-promises">
 			<?php foreach ( $epif_promises as $epif_promise ) : ?>
@@ -141,7 +222,7 @@ $epif_form_services = implode(
 	</div>
 	<picture class="epif-pm-hero-photo">
 		<source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.webp' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.webp' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw">
-		<img src="<?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?>" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.jpg' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="<?php esc_attr_e( 'The EPIF van loaded with junk hauled from a local cleanout', 'epif' ); ?>">
+		<img src="<?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?>" srcset="<?php echo esc_url( $epif_img . 'epif-van-load-720.jpg' ); ?> 720w, <?php echo esc_url( $epif_img . 'epif-van-load.jpg' ); ?> 1200w" sizes="(min-width: 1000px) 480px, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="<?php esc_attr_e( 'The EPIF van loaded with junk hauled from a local cleanout', 'epif' ); ?>">
 	</picture>
 </section>
 

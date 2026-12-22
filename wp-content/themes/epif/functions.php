@@ -14,6 +14,13 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		wp_enqueue_style( 'epif-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+		wp_register_script(
+			'epif-property-managers',
+			get_theme_file_uri( 'assets/js/property-managers.js' ),
+			array(),
+			wp_get_theme()->get( 'Version' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
 	}
 );
 
