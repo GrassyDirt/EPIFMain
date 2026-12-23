@@ -271,6 +271,8 @@ $epif_form_services = implode(
 			</div>
 		</div>
 
+		<p class="epif-pm-small-job"><strong><?php esc_html_e( 'Smaller job?', 'epif' ); ?></strong> <?php esc_html_e( 'Text photos to', 'epif' ); ?> <?php echo $epif_tel; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?> <?php esc_html_e( 'for a rough range. We confirm the price in person.', 'epif' ); ?></p>
+
 		<div class="epif-ea-cols epif-pm-pricing">
 			<div>
 				<h3><?php esc_html_e( 'Pricing by job type', 'epif' ); ?></h3>
@@ -315,14 +317,15 @@ $epif_form_services = implode(
 		<p class="epif-ea-muted epif-ea-intro"><?php esc_html_e( 'Real jobs from our crew: basements, backyards, sheds, pools and overgrown lots. Tap a photo to see it full size.', 'epif' ); ?></p>
 		<ul class="epif-pm-gallery">
 			<?php foreach ( $epif_work as $epif_slug => $epif_alt ) : ?>
-				<li>
+				<li><figure>
 					<a href="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '-full.jpg' ); ?>" target="_blank" rel="noopener">
 						<picture>
 							<source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '.webp' ); ?>">
 							<img src="<?php echo esc_url( $epif_img . 'work/' . $epif_slug . '.jpg' ); ?>" width="640" height="480" loading="lazy" decoding="async" alt="<?php echo esc_attr( $epif_alt ); ?>">
 						</picture>
 					</a>
-				</li>
+					<figcaption aria-hidden="true"><?php echo esc_html( $epif_alt ); ?></figcaption>
+				</figure></li>
 			<?php endforeach; ?>
 		</ul>
 		<p class="epif-ea-ctas"><a class="epif-ea-btn" href="#quote"><?php esc_html_e( 'Book a free walkthrough', 'epif' ); ?></a></p>
