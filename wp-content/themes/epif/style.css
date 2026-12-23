@@ -4,7 +4,7 @@ Theme URI:    https://epifservices.com
 Description:  EPIF Services child theme of Twenty Twenty-Five with a conversion-focused landing page template.
 Author:       EPIF Services
 Template:     twentytwentyfive
-Version:      1.4.1
+Version:      1.5.0
 Requires at least: 6.7
 Requires PHP: 7.4
 License:      GNU General Public License v2 or later
@@ -387,3 +387,16 @@ Text Domain:  epif
 	.epif-pm-quick--bar summary { min-height: 40px; padding: 0 14px; }
 }
 @media (max-width: 640px) { .epif-pm-intro { min-height: 0; } }
+
+/* ---------------------------------------------------------------
+ * Join our team (patterns/join-our-team.php).
+ * ------------------------------------------------------------- */
+.epif-team-photo img { aspect-ratio: 4 / 3; }
+.epif-team-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.epif-team-roles li { display: flex; align-items: center; gap: 18px; margin: 0; padding: 20px; border: 1px solid var(--ea-line); border-radius: 6px; background: #fff; }
+.epif-team-roles img { flex: none; width: 84px; height: 80px; }
+.epif-team-roles h3 { margin-bottom: 4px; line-height: 1.3; }
+.epif-team-roles p { font-size: 16px; line-height: 1.5; }
+.epif-team-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 20px; }
+.epif-ea .epif-team-times legend { margin-bottom: 4px; font-weight: 600; }
+.epif-ea .epif-team-form button { justify-content: center; }

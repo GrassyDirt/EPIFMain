@@ -104,6 +104,7 @@ $epif_nav = array(
 	'#work'     => __( 'Our work', 'epif' ),
 	'#how'      => __( 'How it works', 'epif' ),
 	'#area'     => __( 'Service area', 'epif' ),
+	home_url( '/join-our-team/' ) => __( 'Join our team', 'epif' ),
 );
 
 wp_enqueue_script( 'epif-property-managers' );

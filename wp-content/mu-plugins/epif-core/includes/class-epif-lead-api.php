@@ -96,7 +96,7 @@ class EPIF_Lead_API {
 		 */
 		do_action( 'epif_lead_created', $lead_id, $data );
 
-		return self::success();
+		return self::success( EPIF_Careers::is_application( $data['service'] ) );
 	}
 
 	/**
@@ -167,17 +167,19 @@ class EPIF_Lead_API {
 		// Sent through GoSMTP when it is configured, so this lands in the inbox, not spam.
 		wp_mail(
 			$to,
-			sprintf( '[EPIF] New lead: %s', $data['name'] ),
+			sprintf( EPIF_Careers::is_application( $data['service'] ) ? '[EPIF] Wants to join the team: %s' : '[EPIF] New lead: %s', $data['name'] ),
 			implode( "\n", $lines ),
 			array( 'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>' )
 		);
 	}
 
-	private static function success() {
+	private static function success( $application = false ) {
 		return new WP_REST_Response(
 			array(
 				'ok'      => true,
-				'message' => __( 'Thanks! We received your request and will be in touch within one business day.', 'epif' ),
+				'message' => $application
+					? __( 'Thanks! We got it, and we will reach out when there is work that fits.', 'epif' )
+					: __( 'Thanks! We received your request and will be in touch within one business day.', 'epif' ),
 			),
 			201
 		);
