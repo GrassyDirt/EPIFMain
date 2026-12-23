@@ -47,6 +47,17 @@ epifservices.com — WordPress site.
 - Applications are saved to **Leads** with "Job interest: role" as the service, and emailed like any other lead.
 - Don't list pay, hours or openings unless they are real.
 
+## Classes page
+
+`/classes/` (`themes/epif/patterns/classes.php`) shows each class, its price and what people learn, with a form to join that class's list. Linked from the homepage menus.
+
+- Classes, prices and text words are in `EPIF_Classes::all()` in `epif-core/includes/class-epif-classes.php`. Drawings are in `assets/images/classes/`.
+- To announce a date, set that class's `date` (for example "Saturday, February 13"). While it is empty the page says "Dates coming soon". Don't set one until the space, insurance and teacher are confirmed.
+- It takes no payments. People who join are saved to **Leads** with "Class: name" as the service.
+- Describe these as hobby workshops, not job training.
+
+Both this page and Join our team are served by `epif-core/includes/class-epif-virtual-pages.php`.
+
 ## Early-access page (digital mall)
 
 `themes/epif/patterns/early-access.php` is the early-access page from the "EPIF Early Access" design: hero, how the mall works, rollout, founding spots and prices, a join form, and FAQ. Any page can use it via the **Early Access (digital mall)** template. (Until the property-manager page replaced it, visitors saw this page while coming-soon mode was on.)

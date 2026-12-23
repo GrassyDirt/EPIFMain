@@ -23,6 +23,7 @@ $epif_roles = class_exists( 'EPIF_Careers' ) ? EPIF_Careers::roles() : array();
 	<nav class="epif-ea-nav" aria-label="<?php esc_attr_e( 'Main', 'epif' ); ?>">
 		<a href="<?php echo esc_url( home_url( '/#services' ) ); ?>"><?php esc_html_e( 'Services', 'epif' ); ?></a>
 		<a href="<?php echo esc_url( home_url( '/#work' ) ); ?>"><?php esc_html_e( 'Our work', 'epif' ); ?></a>
+		<a href="<?php echo esc_url( home_url( '/classes/' ) ); ?>"><?php esc_html_e( 'Classes', 'epif' ); ?></a>
 	</nav>
 </header>
 

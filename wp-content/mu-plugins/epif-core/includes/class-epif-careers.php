@@ -2,9 +2,8 @@
 /**
  * "Join our team" page at /join-our-team/ and its form, [epif_team_form].
  *
- * The page is served from the theme's join-our-team template, so nothing has to be
- * created in the dashboard. It stays reachable while coming-soon mode is on. A real
- * WordPress page with the same address takes over if one is ever published.
+ * The page itself comes from EPIF_Virtual_Pages and the theme's join-our-team template,
+ * so nothing has to be created in the dashboard.
  *
  * Applications are saved as Leads, with "Job interest: <role>" in the Service column.
  *
@@ -18,19 +17,11 @@ class EPIF_Careers {
 	const SLUG   = 'join-our-team';
 	const PREFIX = 'Job interest: ';
 
-	private static $active = false;
-
 	public static function init() {
 		add_shortcode( 'epif_team_form', array( __CLASS__, 'render_form' ) );
-		add_action( 'parse_request', array( __CLASS__, 'route' ) );
-		add_filter( 'frontpage_template_hierarchy', array( __CLASS__, 'template' ), 20 );
-		add_filter( 'redirect_canonical', array( __CLASS__, 'keep_url' ) );
-		add_filter( 'pre_get_document_title', array( __CLASS__, 'title' ), 99 );
-		add_action( 'wp_head', array( __CLASS__, 'canonical' ), 1 );
-	}
-
-	public static function url() {
-		return home_url( '/' . self::SLUG . '/' );
+		EPIF_Virtual_Pages::add( self::SLUG, __( 'Join our team | EPIF Services', 'epif' ) );
+		add_filter( 'epif_lead_reply', array( __CLASS__, 'reply' ), 10, 2 );
+		add_filter( 'epif_lead_subject', array( __CLASS__, 'subject' ), 10, 2 );
 	}
 
 	/**
@@ -50,45 +41,16 @@ class EPIF_Careers {
 		);
 	}
 
-	/**
-	 * Serve /join-our-team/ through the front page query.
-	 */
-	public static function route( WP $wp ) {
-		if ( self::SLUG !== trim( (string) $wp->request, '/' ) ) {
-			return;
-		}
-		$page = get_page_by_path( self::SLUG );
-		if ( $page && 'publish' === $page->post_status && ! EPIF_COMING_SOON ) {
-			return;
-		}
-		self::$active   = true;
-		$wp->query_vars = array();
-	}
-
-	public static function template( $templates ) {
-		if ( self::$active ) {
-			array_unshift( $templates, self::SLUG . '.php' );
-		}
-		return $templates;
-	}
-
-	public static function keep_url( $redirect ) {
-		return self::$active ? false : $redirect;
-	}
-
-	public static function title( $title ) {
-		return self::$active ? __( 'Join our team | EPIF Services', 'epif' ) : $title;
-	}
-
-	public static function canonical() {
-		if ( self::$active ) {
-			remove_action( 'wp_head', 'rel_canonical' ); // Would point at the homepage.
-			echo '<link rel="canonical" href="' . esc_url( self::url() ) . '">' . "\n";
-		}
-	}
-
 	public static function is_application( $service ) {
 		return 0 === strpos( (string) $service, self::PREFIX );
+	}
+
+	public static function reply( $message, array $data ) {
+		return self::is_application( $data['service'] ) ? __( 'Thanks! We got it, and we will reach out when there is work that fits.', 'epif' ) : $message;
+	}
+
+	public static function subject( $subject, array $data ) {
+		return self::is_application( $data['service'] ) ? sprintf( '[EPIF] Wants to join the team: %s', $data['name'] ) : $subject;
 	}
 
 	public static function render_form() {
