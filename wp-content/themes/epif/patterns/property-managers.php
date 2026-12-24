@@ -15,6 +15,7 @@ $epif_info = static function ( $field ) {
 	return class_exists( 'EPIF_Business' ) ? EPIF_Business::get( $field ) : '';
 };
 $epif_phone = $epif_info( 'phone' );
+$epif_phone = $epif_phone ? $epif_phone : '(240) 565-8622';
 $epif_email = $epif_info( 'email' );
 $epif_email = is_email( $epif_email ) ? $epif_email : 'info@epifservices.com';
 $epif_mail  = '<a href="mailto:' . esc_attr( antispambot( $epif_email ) ) . '">' . esc_html( antispambot( $epif_email ) ) . '</a>';
@@ -96,7 +97,7 @@ $epif_shop_photos   = array( 'tail-light', 'grille', 'fuel-pump', 'fog-bezel' );
 $epif_future_photos = array( 'van-loaded', 'crew-backyard', 'basement-before', 'yard-shed' );
 
 /** Where "Enter the shop" goes. Change it here, or with the epif_shop_url filter. */
-$epif_shop_url = apply_filters( 'epif_shop_url', home_url( '/shop/' ) );
+$epif_shop_url = apply_filters( 'epif_shop_url', 'https://epifservices.shop/' );
 
 $epif_nav = array(
 	'#services' => __( 'Services', 'epif' ),
@@ -134,7 +135,7 @@ $epif_form_services = implode(
 <header class="epif-ea-wrap epif-pm-top">
 	<a class="epif-pm-logo" href="#top"><picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-logo.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'epif-logo.png' ); ?>" width="167" height="112" alt="EPIF"></picture></a>
 	<details class="epif-pm-quick">
-		<summary><?php esc_html_e( 'Quick nav', 'epif' ); ?></summary>
+		<summary aria-label="<?php esc_attr_e( 'Menu', 'epif' ); ?>"><span class="epif-pm-burger" aria-hidden="true"><span></span><span></span><span></span></span></summary>
 		<nav aria-label="<?php esc_attr_e( 'Quick nav', 'epif' ); ?>">
 			<a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
 			<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
@@ -156,7 +157,7 @@ $epif_form_services = implode(
 		</nav>
 		<a class="epif-ea-btn epif-pm-sticky-cta" href="#quote"><?php esc_html_e( 'Free walkthrough', 'epif' ); ?></a>
 		<details class="epif-pm-quick epif-pm-quick--bar">
-			<summary><?php esc_html_e( 'Menu', 'epif' ); ?></summary>
+			<summary aria-label="<?php esc_attr_e( 'Menu', 'epif' ); ?>"><span class="epif-pm-burger" aria-hidden="true"><span></span><span></span><span></span></span></summary>
 			<nav aria-label="<?php esc_attr_e( 'Quick nav', 'epif' ); ?>">
 				<a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
 				<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
