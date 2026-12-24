@@ -4,7 +4,7 @@ Theme URI:    https://epifservices.com
 Description:  EPIF Services child theme of Twenty Twenty-Five with a conversion-focused landing page template.
 Author:       EPIF Services
 Template:     twentytwentyfive
-Version:      1.4.0
+Version:      1.4.1
 Requires at least: 6.7
 Requires PHP: 7.4
 License:      GNU General Public License v2 or later
@@ -194,6 +194,8 @@ Text Domain:  epif
 .epif-pm-headline-prices > div { box-sizing: border-box; flex: 1 1 260px; min-width: 0; padding: 28px; border-radius: 6px; background: var(--ea-tint); }
 .epif-pm-headline-prices .epif-ea-muted { margin-top: 8px; }
 .epif-pm-price { font-family: var(--ea-serif); font-size: 44px; line-height: 1.1; }
+.epif-pm .epif-pm-small-job a { white-space: nowrap; }
+.epif-pm p.epif-pm-small-job { margin: 28px 0 0 !important; padding: 14px 18px; border-radius: 6px; background: var(--ea-tint); }
 .epif-pm-price span { font-family: "Public Sans", system-ui, sans-serif; font-size: 18px; color: var(--ea-muted); }
 .epif-pm-pricing { margin-top: 56px; }
 .epif-pm-pricing h3 + .epif-ea-prices { margin-bottom: 32px; }
@@ -265,6 +267,8 @@ Text Domain:  epif
 .epif-pm-gallery a { display: block; overflow: hidden; border-radius: 6px; background: var(--ea-tint); }
 .epif-pm-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.25s ease; }
 .epif-pm-gallery a:hover img { transform: scale(1.04); }
+.epif-pm-gallery figure { margin: 0; }
+.epif-pm-gallery figcaption { margin-top: 6px; font-size: 14.5px; line-height: 1.4; color: var(--ea-muted); }
 @media (prefers-reduced-motion: reduce) { .epif-pm-gallery img { transition: none; } }
 .epif-pm-area-photo { display: block; }
 .epif-pm-area-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }

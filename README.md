@@ -10,6 +10,10 @@ epifservices.com — WordPress site.
 | `wp-content/themes/epif/` | Child theme of Twenty Twenty-Five: coming-soon page, site footer, **Landing Page** template, EPIF block patterns. |
 | `wp-config.php` | EPIF-tuned settings. Secrets are loaded from `wp-config-local.php` (never committed). |
 
+## Names
+
+**EPIF** is the parent name. **EPIF Services** is the hauling and cleanout business on this site. `epif-core/includes/site-identity.php` replaces the old spellings and WordPress's default tagline (the search description); anything else saved in the dashboard still wins.
+
 ## Server setup
 
 1. Copy `wp-config-local-sample.php` to `wp-config-local.php` — preferably one directory **above** the web root — and fill in the DB credentials and fresh salts from https://api.wordpress.org/secret-key/1.1/salt/.
@@ -25,6 +29,7 @@ epifservices.com — WordPress site.
 `themes/epif/patterns/property-managers.php` is the landing page for property managers in Carroll County, MD and Hanover / McSherrystown, PA. It covers junk removal, cleanouts and showing prep. Sections: hero with the four promises (flat-rate pricing up front, before-and-after photos and documentation, insured against accidents, turnaround on your schedule), services, pricing, why property managers, how a job works, service area, a "free walkthrough" form, and FAQ. Visitors see it on the homepage while coming-soon mode is on, and any page can use it via the **Property Managers (junk removal and cleanouts)** template.
 
 - **Prices** are the customer-facing ones and live in the `$epif_prices` array and the pricing section: $1,200 minimum (truck, crew, up to a full day), from $1.45/sq ft for broom-clean cleanouts over 2,000 sq ft, $2.00–$2.50 standard, custom quotes for packed properties, barns and business closings, a +$0.25–$0.45/sq ft sweep-and-mop add-on, and disposal included in every price. Keep internal costs and margins off the page. Don't advertise $1.45 for cleaning-only work.
+- **Smaller jobs**: the line under the headline prices offers a rough range from texted photos, with the price confirmed in person. Never give a firm price from photos.
 - **Resale credit** is described as set at the walkthrough, in writing, never over the phone.
 - **Proof points** (jobs since February 2026, amount kept out of the landfill, items resold) are in the `$epif_proof` array, empty for now. The stats band appears only once a value is filled in. Use real figures from your records, not estimates.
 - The quote form is `[epif_lead_form]` and saves to **Leads**. "Company" is the management company and "Service needed" is the job type.
@@ -32,7 +37,7 @@ epifservices.com — WordPress site.
 - **Hero: the two-sided pill.** The page opens on "Two sides. One idea." and a pill split into **Enjoy the Past** (typewriter, cream) and **Improve the Future** (navy). Hovering a side, or tapping it on a phone, expands it to show four photos and a button; a second tap follows the button. "Enter the shop" goes to https://epifservices.shop/ by default: change `$epif_shop_url` in the pattern or use the `epif_shop_url` filter. "Book a service" scrolls to the property-manager section (`#future`). Shop photos live in `assets/images/shop/`; edit `$epif_shop_photos` and `$epif_future_photos` to swap them.
 - **Navigation.** At the top there is only the logo and a three-line menu button for returning visitors. Once the hero scrolls away, a sticky bar slides in with the section links and a Free walkthrough button (a Menu button on phones). Behaviour is in `assets/js/property-managers.js`; without JavaScript the pill links and quick nav still work.
 - **Type.** Typewriter accents use Special Elite (headline side of the pill, Shop link) and Courier Prime (small labels), self-hosted in `assets/fonts/` with their licenses (Apache 2.0 and OFL 1.1).
-- Photos are real EPIF jobs from the "Advertisement worthy content" Drive folder, with location data stripped. The hero uses the loaded van (`assets/images/epif-van-load*`). The **Our work** gallery shows all 16 job photos from `assets/images/work/` (640×480 WebP + JPEG thumbnails, and a 1400px `-full.jpg` that opens on tap). To add or reorder photos, edit the `$epif_work` array in the pattern and add the three files for each one.
+- Photos are real EPIF jobs from the "Advertisement worthy content" Drive folder, with location data stripped. The hero uses the loaded van (`assets/images/epif-van-load*`). The **Our work** gallery shows all 16 job photos from `assets/images/work/` with the `$epif_work` descriptions as captions (640×480 WebP + JPEG thumbnails, and a 1400px `-full.jpg` that opens on tap). To add or reorder photos, edit the `$epif_work` array in the pattern and add the three files for each one.
 
 ## Early-access page (digital mall)
 
