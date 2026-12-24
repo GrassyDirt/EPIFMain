@@ -2,7 +2,7 @@
 /**
  * Plugin Name: EPIF Core
  * Description: Site backend for epifservices.com — coming-soon mode, newsletter signups, lead capture, business info, legal pages, and security/performance defaults. Loaded as a must-use plugin so it cannot be deactivated from the dashboard.
- * Version:     1.2.1
+ * Version:     1.4.0
  * Author:      EPIF Services
  * License:     GPL-2.0-or-later
  *
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EPIF_CORE_VERSION', '1.2.1' );
+define( 'EPIF_CORE_VERSION', '1.4.0' );
 define( 'EPIF_CORE_DIR', __DIR__ . '/epif-core/' );
 
 // Settings can be overridden in wp-config.php before WordPress loads.
@@ -48,6 +48,9 @@ require_once EPIF_CORE_DIR . 'includes/class-epif-legal.php';
 require_once EPIF_CORE_DIR . 'includes/class-epif-leads.php';
 require_once EPIF_CORE_DIR . 'includes/class-epif-lead-api.php';
 require_once EPIF_CORE_DIR . 'includes/class-epif-lead-form.php';
+require_once EPIF_CORE_DIR . 'includes/class-epif-virtual-pages.php';
+require_once EPIF_CORE_DIR . 'includes/class-epif-careers.php';
+require_once EPIF_CORE_DIR . 'includes/class-epif-classes.php';
 require_once EPIF_CORE_DIR . 'includes/class-epif-newsletter.php';
 require_once EPIF_CORE_DIR . 'includes/class-epif-coming-soon.php';
 require_once EPIF_CORE_DIR . 'includes/login-rescue.php';
@@ -61,5 +64,8 @@ EPIF_Legal::init();
 EPIF_Leads::init();
 EPIF_Lead_API::init();
 EPIF_Lead_Form::init();
+EPIF_Virtual_Pages::init();
+EPIF_Careers::init();
+EPIF_Classes::init();
 EPIF_Newsletter::init();
 EPIF_Coming_Soon::init();

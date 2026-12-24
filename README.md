@@ -39,6 +39,25 @@ epifservices.com — WordPress site.
 - **Type.** Typewriter accents use Special Elite (headline side of the pill, Shop link) and Courier Prime (small labels), self-hosted in `assets/fonts/` with their licenses (Apache 2.0 and OFL 1.1).
 - Photos are real EPIF jobs from the "Advertisement worthy content" Drive folder, with location data stripped. The hero uses the loaded van (`assets/images/epif-van-load*`). The **Our work** gallery shows all 16 job photos from `assets/images/work/` with the `$epif_work` descriptions as captions (640×480 WebP + JPEG thumbnails, and a 1400px `-full.jpg` that opens on tap). To add or reorder photos, edit the `$epif_work` array in the pattern and add the three files for each one.
 
+## Join our team page
+
+`/join-our-team/` (`themes/epif/patterns/join-our-team.php`) lists the kinds of work and has a short form. Nothing needs creating in the dashboard, and it works while coming-soon mode is on. It is linked from the homepage menus.
+
+- Roles and descriptions are in `EPIF_Careers::roles()` in `epif-core/includes/class-epif-careers.php`. Each has a drawing in `assets/images/roles/`.
+- Applications are saved to **Leads** with "Job interest: role" as the service, and emailed like any other lead.
+- Don't list pay, hours or openings unless they are real.
+
+## Classes page
+
+`/classes/` (`themes/epif/patterns/classes.php`) shows each class, its price and what people learn, with a form to join that class's list. Linked from the homepage menus.
+
+- Classes, prices and text words are in `EPIF_Classes::all()` in `epif-core/includes/class-epif-classes.php`. Drawings are in `assets/images/classes/`.
+- To announce a date, set that class's `date` (for example "Saturday, February 13"). While it is empty the page says "Dates coming soon". Don't set one until the space, insurance and teacher are confirmed.
+- It takes no payments. People who join are saved to **Leads** with "Class: name" as the service.
+- Describe these as hobby workshops, not job training.
+
+Both this page and Join our team are served by `epif-core/includes/class-epif-virtual-pages.php`.
+
 ## Early-access page (digital mall)
 
 `themes/epif/patterns/early-access.php` is the early-access page from the "EPIF Early Access" design: hero, how the mall works, rollout, founding spots and prices, a join form, and FAQ. Any page can use it via the **Early Access (digital mall)** template. (Until the property-manager page replaced it, visitors saw this page while coming-soon mode was on.)
