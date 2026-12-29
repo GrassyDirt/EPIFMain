@@ -31,7 +31,7 @@ class EPIF_Careers {
 		return array(
 			'cleanout'     => array( __( 'Cleanout crew', 'epif' ), __( 'Clear homes, garages and storage spaces, sort what comes out, and leave the place clean.', 'epif' ) ),
 			'driver'       => array( __( 'Driver and runner', 'epif' ), __( 'Deliver orders and meet buyers around Carroll County and Baltimore.', 'epif' ) ),
-			'parts'        => array( __( 'Parts puller', 'epif' ), __( 'Take good parts off cars so they can be used again.', 'epif' ) ),
+			'parts'        => array( __( 'Automotive account salesman', 'epif' ), __( 'Visit auto shops and sign them up to consign their dead stock. We organize the back room and inventory loose parts, so they earn more with no added work.', 'epif' ) ),
 			'warehouse'    => array( __( 'Warehouse sorter', 'epif' ), __( 'Sort, label and shelve what comes in.', 'epif' ) ),
 			'furniture'    => array( __( 'Furniture technician and teacher', 'epif' ), __( 'Repair and refinish furniture, and teach small classes.', 'epif' ) ),
 			'photos'       => array( __( 'Photos and listings', 'epif' ), __( 'Photograph items and write clear, honest listings.', 'epif' ) ),

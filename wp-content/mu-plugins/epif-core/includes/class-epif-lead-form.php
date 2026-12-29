@@ -20,8 +20,10 @@ class EPIF_Lead_Form {
 	public static function render( $atts ) {
 		$atts = shortcode_atts(
 			array(
-				'services' => '',
-				'button'   => __( 'Request a quote', 'epif' ),
+				'services'       => '',
+				'button'         => __( 'Request a quote', 'epif' ),
+				'property'       => '',
+				'phone_required' => '',
 			),
 			$atts,
 			'epif_lead_form'
@@ -29,8 +31,10 @@ class EPIF_Lead_Form {
 
 		EPIF_Forms::enqueue();
 
-		$services = array_filter( array_map( 'trim', explode( '|', $atts['services'] ) ) );
-		$uid      = wp_unique_id( 'epif-lead-' );
+		$services   = array_filter( array_map( 'trim', explode( '|', $atts['services'] ) ) );
+		$uid        = wp_unique_id( 'epif-lead-' );
+		$property   = in_array( strtolower( (string) $atts['property'] ), array( '1', 'yes', 'true' ), true );
+		$phone_need = in_array( strtolower( (string) $atts['phone_required'] ), array( '1', 'yes', 'true' ), true );
 
 		ob_start();
 		?>
@@ -44,13 +48,27 @@ class EPIF_Lead_Form {
 				<input id="<?php echo esc_attr( $uid ); ?>-email" name="email" type="email" autocomplete="email" required maxlength="254">
 			</div>
 			<div class="epif-field">
-				<label for="<?php echo esc_attr( $uid ); ?>-phone"><?php esc_html_e( 'Phone', 'epif' ); ?></label>
-				<input id="<?php echo esc_attr( $uid ); ?>-phone" name="phone" type="tel" autocomplete="tel" maxlength="25">
+				<label for="<?php echo esc_attr( $uid ); ?>-phone"><?php esc_html_e( 'Phone', 'epif' ); ?><?php if ( $phone_need ) : ?> <span aria-hidden="true">*</span><?php endif; ?></label>
+				<input id="<?php echo esc_attr( $uid ); ?>-phone" name="phone" type="tel" autocomplete="tel" maxlength="25"<?php echo $phone_need ? ' required' : ''; ?>>
 			</div>
 			<div class="epif-field">
 				<label for="<?php echo esc_attr( $uid ); ?>-company"><?php esc_html_e( 'Company', 'epif' ); ?></label>
 				<input id="<?php echo esc_attr( $uid ); ?>-company" name="company" type="text" autocomplete="organization" maxlength="200">
 			</div>
+			<?php if ( $property ) : ?>
+				<div class="epif-field epif-field--full">
+					<label for="<?php echo esc_attr( $uid ); ?>-address"><?php esc_html_e( 'Property address', 'epif' ); ?></label>
+					<input id="<?php echo esc_attr( $uid ); ?>-address" name="address" type="text" autocomplete="street-address" maxlength="200">
+				</div>
+				<div class="epif-field">
+					<label for="<?php echo esc_attr( $uid ); ?>-size"><?php esc_html_e( 'Rough size (sq ft), if you know it', 'epif' ); ?></label>
+					<input id="<?php echo esc_attr( $uid ); ?>-size" name="size" type="text" inputmode="numeric" maxlength="50">
+				</div>
+				<div class="epif-field">
+					<label for="<?php echo esc_attr( $uid ); ?>-ready"><?php esc_html_e( 'Needs to be ready by', 'epif' ); ?></label>
+					<input id="<?php echo esc_attr( $uid ); ?>-ready" name="ready_by" type="date">
+				</div>
+			<?php endif; ?>
 			<?php if ( $services ) : ?>
 				<div class="epif-field">
 					<label for="<?php echo esc_attr( $uid ); ?>-service"><?php esc_html_e( 'Service needed', 'epif' ); ?></label>
