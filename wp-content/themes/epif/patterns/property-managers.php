@@ -96,8 +96,15 @@ $epif_work = array(
 $epif_shop_photos   = array( 'tail-light', 'grille', 'fuel-pump', 'fog-bezel' );
 $epif_future_photos = array( 'van-loaded', 'crew-backyard', 'basement-before', 'yard-shed' );
 
+/**
+ * The online shop. While it isn't ready for customers, the Shop menu links are hidden and the
+ * "Enjoy the Past" side of the hero points to a short note on this page instead.
+ * Turn it on with: add_filter( 'epif_shop_open', '__return_true' );
+ */
+$epif_shop_open = (bool) apply_filters( 'epif_shop_open', false );
+
 /** Where "Enter the shop" goes. Change it here, or with the epif_shop_url filter. */
-$epif_shop_url = apply_filters( 'epif_shop_url', 'https://epifservices.shop/' );
+$epif_shop_url  = $epif_shop_open ? apply_filters( 'epif_shop_url', 'https://epifservices.shop/' ) : '#shop';
 
 $epif_nav = array(
 	'#services' => __( 'Services', 'epif' ),
@@ -137,7 +144,7 @@ $epif_form_services = implode(
 	<details class="epif-pm-quick">
 		<summary aria-label="<?php esc_attr_e( 'Menu', 'epif' ); ?>"><span class="epif-pm-burger" aria-hidden="true"><span></span><span></span><span></span></span></summary>
 		<nav aria-label="<?php esc_attr_e( 'Quick nav', 'epif' ); ?>">
-			<a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
+			<?php if ( $epif_shop_open ) : ?><a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a><?php endif; ?>
 			<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
 				<a href="<?php echo esc_attr( $epif_href ); ?>"><?php echo esc_html( $epif_label ); ?></a>
 			<?php endforeach; ?>
@@ -150,7 +157,7 @@ $epif_form_services = implode(
 	<div class="epif-ea-wrap epif-pm-sticky-in">
 		<a class="epif-pm-logo epif-pm-logo--sm" href="#top"><picture><source type="image/webp" srcset="<?php echo esc_url( $epif_img . 'epif-logo.webp' ); ?>"><img src="<?php echo esc_url( $epif_img . 'epif-logo.png' ); ?>" width="167" height="112" alt="EPIF"></picture></a>
 		<nav aria-label="<?php esc_attr_e( 'Page sections', 'epif' ); ?>" class="epif-pm-sticky-nav">
-			<a class="epif-pm-sticky-shop" href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
+			<?php if ( $epif_shop_open ) : ?><a class="epif-pm-sticky-shop" href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a><?php endif; ?>
 			<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
 				<a href="<?php echo esc_attr( $epif_href ); ?>"><?php echo esc_html( $epif_label ); ?></a>
 			<?php endforeach; ?>
@@ -159,7 +166,7 @@ $epif_form_services = implode(
 		<details class="epif-pm-quick epif-pm-quick--bar">
 			<summary aria-label="<?php esc_attr_e( 'Menu', 'epif' ); ?>"><span class="epif-pm-burger" aria-hidden="true"><span></span><span></span><span></span></span></summary>
 			<nav aria-label="<?php esc_attr_e( 'Quick nav', 'epif' ); ?>">
-				<a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a>
+				<?php if ( $epif_shop_open ) : ?><a href="<?php echo esc_url( $epif_shop_url ); ?>"><?php esc_html_e( 'Shop', 'epif' ); ?></a><?php endif; ?>
 				<?php foreach ( $epif_nav as $epif_href => $epif_label ) : ?>
 					<a href="<?php echo esc_attr( $epif_href ); ?>"><?php echo esc_html( $epif_label ); ?></a>
 				<?php endforeach; ?>
@@ -173,6 +180,7 @@ $epif_form_services = implode(
 	<div class="epif-ea-wrap epif-pm-intro-in">
 		<p class="epif-pm-type-label"><?php esc_html_e( 'Carroll County, MD · Hanover, PA', 'epif' ); ?></p>
 		<h1 id="epif-pm-intro-h"><?php esc_html_e( 'Two sides. One idea.', 'epif' ); ?></h1>
+		<p class="epif-pm-intro-lede"><?php esc_html_e( 'Junk removal, cleanouts and showing prep across Carroll County, MD and Hanover, PA, with a free walkthrough and a flat price before we start.', 'epif' ); ?></p>
 		<nav class="epif-pill" aria-label="<?php esc_attr_e( 'Choose a side', 'epif' ); ?>">
 			<a class="epif-pill-side epif-pill-past" href="<?php echo esc_url( $epif_shop_url ); ?>" data-side="past" aria-expanded="false">
 				<span class="epif-pill-label"><i class="epif-pill-dot" aria-hidden="true"></i><span><?php esc_html_e( 'Enjoy the Past', 'epif' ); ?></span></span>
@@ -184,7 +192,7 @@ $epif_form_services = implode(
 					</span>
 					<span class="epif-pill-foot">
 						<span class="epif-pill-tease"><?php esc_html_e( 'Rescued · Restored · Recirculated', 'epif' ); ?></span>
-						<span class="epif-pill-go"><?php esc_html_e( 'Enter the shop', 'epif' ); ?> <span aria-hidden="true">→</span></span>
+						<span class="epif-pill-go"><?php echo $epif_shop_open ? esc_html__( 'Enter the shop', 'epif' ) : esc_html__( 'Shop opening soon', 'epif' ); ?> <span aria-hidden="true">→</span></span>
 					</span>
 				</span>
 			</a>
@@ -204,6 +212,15 @@ $epif_form_services = implode(
 			</a>
 		</nav>
 		<p class="epif-pill-hint" data-hover="<?php esc_attr_e( 'Hover a side', 'epif' ); ?>" data-tap="<?php esc_attr_e( 'Tap a side', 'epif' ); ?>"></p>
+		<div class="epif-ea-ctas epif-pm-intro-ctas">
+			<a class="epif-ea-btn" href="#quote"><?php esc_html_e( 'Book a free walkthrough', 'epif' ); ?></a>
+			<?php if ( $epif_phone ) : ?>
+				<a class="epif-ea-btn epif-ea-btn--line" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $epif_phone ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: phone number. */ __( 'Call %s', 'epif' ), $epif_phone ) ); ?></a>
+			<?php endif; ?>
+		</div>
+		<?php if ( ! $epif_shop_open ) : ?>
+			<p id="shop" class="epif-pm-shop-soon epif-ea-muted epif-ea-small"><?php echo esc_html( sprintf( /* translators: %s: phone number. */ __( 'Our resale shop opens online soon. Looking for a used part or piece now? Call or text %s.', 'epif' ), $epif_phone ) ); ?></p>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -378,7 +395,7 @@ $epif_form_services = implode(
 		<p class="epif-ea-muted"><?php esc_html_e( 'Tell us the property address, roughly how big it is, what needs to go, and when it has to be ready. We reply within one business day to set a time.', 'epif' ); ?></p>
 		<?php
 		// Rendered here, not as [shortcode] text: templates run shortcodes before patterns expand.
-		echo shortcode_exists( 'epif_lead_form' ) ? do_shortcode( '[epif_lead_form services="' . esc_attr( $epif_form_services ) . '" button="' . esc_attr__( 'Request my walkthrough', 'epif' ) . '"]' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo shortcode_exists( 'epif_lead_form' ) ? do_shortcode( '[epif_lead_form services="' . esc_attr( $epif_form_services ) . '" button="' . esc_attr__( 'Request my walkthrough', 'epif' ) . '" property="yes" phone_required="yes"]' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput
 		?>
 		<p class="epif-ea-muted epif-ea-small"><?php esc_html_e( 'Or call or text', 'epif' ); ?> <?php echo $epif_tel; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>, <?php esc_html_e( 'or email', 'epif' ); ?> <?php echo $epif_mail; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>.</p>
 	</div>

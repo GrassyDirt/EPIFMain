@@ -33,6 +33,9 @@ class EPIF_Lead_API {
 					'company'    => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ),
 					'service'    => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ),
 					'message'    => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_textarea_field' ),
+					'address'    => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ),
+					'size'       => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ),
+					'ready_by'   => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ),
 					'source_url' => array( 'type' => 'string', 'sanitize_callback' => 'esc_url_raw' ),
 					'utm'        => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ),
 				),
@@ -70,6 +73,24 @@ class EPIF_Lead_API {
 			'utm'        => (string) $request->get_param( 'utm' ),
 			'ip_hash'    => EPIF_Guard::ip_hash(),
 		);
+
+		// Property details from the walkthrough form go at the top of the message, so they
+		// show in Leads and in the email without new columns.
+		$details = array(
+			__( 'Property address', 'epif' ) => (string) $request->get_param( 'address' ),
+			__( 'Size (sq ft)', 'epif' )     => (string) $request->get_param( 'size' ),
+			__( 'Ready by', 'epif' )         => (string) $request->get_param( 'ready_by' ),
+		);
+		$lines = array();
+		foreach ( $details as $label => $value ) {
+			$value = trim( mb_substr( $value, 0, 200 ) );
+			if ( '' !== $value ) {
+				$lines[] = $label . ': ' . $value;
+			}
+		}
+		if ( $lines ) {
+			$data['message'] = implode( "\n", $lines ) . ( '' !== trim( $data['message'] ) ? "\n\n" . $data['message'] : '' );
+		}
 
 		$errors = self::validate( $data );
 		if ( $errors ) {

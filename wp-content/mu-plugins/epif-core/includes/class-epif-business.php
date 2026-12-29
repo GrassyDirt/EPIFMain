@@ -46,7 +46,7 @@ class EPIF_Business {
 		$saved = get_option( self::OPTION, array() );
 		$value = isset( $saved[ $field ] ) ? trim( (string) $saved[ $field ] ) : '';
 		if ( '' !== $value ) {
-			return $value;
+			return 'phone' === $field ? self::format_phone( $value ) : $value;
 		}
 		if ( 'privacy_email' === $field ) {
 			return self::get( 'email' );
@@ -56,6 +56,20 @@ class EPIF_Business {
 		}
 		$fields = self::fields();
 		return isset( $fields[ $field ] ) ? $fields[ $field ][1] : '';
+	}
+
+	/**
+	 * Show a plain 10-digit US number as (240) 565-8622. Anything else is left as typed.
+	 */
+	public static function format_phone( $phone ) {
+		$digits = preg_replace( '/\D/', '', $phone );
+		if ( 11 === strlen( $digits ) && '1' === $digits[0] ) {
+			$digits = substr( $digits, 1 );
+		}
+		if ( 10 === strlen( $digits ) ) {
+			return sprintf( '(%s) %s-%s', substr( $digits, 0, 3 ), substr( $digits, 3, 3 ), substr( $digits, 6 ) );
+		}
+		return $phone;
 	}
 
 	/**

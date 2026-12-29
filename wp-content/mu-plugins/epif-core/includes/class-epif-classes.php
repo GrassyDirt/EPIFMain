@@ -85,7 +85,7 @@ class EPIF_Classes {
 		EPIF_Forms::enqueue();
 
 		$uid     = wp_unique_id( 'epif-class-' );
-		$options = array_merge( wp_list_pluck( array_values( self::all() ), 'name' ), array( 'Reupholstery (just an idea so far)' ) );
+		$options = array_merge( wp_list_pluck( array_values( self::all() ), 'name' ), array( 'Reupholstery (not scheduled yet)' ) );
 		$times   = array( __( 'Weekdays', 'epif' ), __( 'Weekday evenings', 'epif' ), __( 'Saturdays', 'epif' ), __( 'Sundays', 'epif' ) );
 
 		ob_start();
